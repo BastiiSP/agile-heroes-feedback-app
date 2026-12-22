@@ -1,5 +1,22 @@
 # Agile Heroes Feedback App – Projektanweisungen
 
+## Einstieg
+
+- Codex und Antigravity lesen diese `AGENTS.md` direkt. Claude Code importiert sie über `CLAUDE.md`. Projektregeln nur hier pflegen. Bei Cloud-Apps die verfügbaren Dateien und Regeln gesondert prüfen. Keine automatische Synchronisierung voraussetzen.
+- Dieses Repository ist öffentlich. Keine personenbezogenen Daten, Kundendaten oder Zugangsdaten in Anweisungen und Diffs aufnehmen.
+- Projektwurzel auch ohne Git feststellen. [Arbeitsstand](docs/arbeitsstand.md), auftragsrelevante Unterordnerregeln und die Projektkarte (`docs/projektkarte.md`, falls vorhanden) lesen. Aktuelle direkte Aufträge haben Vorrang. Fehlende Zugriffe benennen.
+- Vor Änderungen Git-Status und parallele Arbeiten prüfen. Vorhandene lokale Änderungen erhalten und Zuständigkeiten absprechen.
+
+## Zusammenarbeit mehrerer KIs
+
+- Ein starkes, verfügbares Modell übernimmt als Orchestrator Planung, Aufteilung, Integration und Abschluss. Es prüft Ergebnisse und Tests selbst. Das tatsächlich verwendete Modell prüfen und fehlende Agentenfunktionen oder Modellwechsel offenlegen.
+- In der Feedback-App standardmäßig Sub-Agents für trennbare Aufgaben oder zusätzliche Prüfungen einsetzen. Kleine, eng gekoppelte Arbeiten zusammenlassen. Unabhängige Aufgaben parallel bearbeiten, konkurrierende Schreibzugriffe vermeiden.
+- Vor jeder Delegation Verfügbarkeit prüfen und Modell sowie Denkaufwand ausdrücklich wählen. Einfache Aufgaben leicht, Umsetzung leistungsfähig, Architektur, schwierige Fehler und kritische Prüfungen stark besetzen. Codex nutzt dafür den Skill `codex-modellwahl`, sofern verfügbar. Die Codex-Denkstufe `ultra` erfordert eine ausdrückliche Freigabe für diesen Lauf.
+- Je Teilauftrag Ziel, Kontext, Zuständigkeit, Dateien, Grenzen und Prüfkriterien nennen. Bei größeren Arbeiten Auftrag, Übergabe und konkreten Stand im Arbeitsstand pflegen.
+- **Jede größere Umsetzung erfordert vor Abschluss eine unabhängige Prüfung durch eine zweite KI eines anderen Modellanbieters.** Die prüfende KI darf am geprüften Ergebnis nicht mitgearbeitet haben. Ihr Anbieter muss sich von allen Modellanbietern unterscheiden, die an der Umsetzung des geprüften Stands beteiligt waren. Rollen nach Aufgabe, Fachkenntnis und Verfügbarkeit verteilen. Kein Anbieter hat eine feste Rolle.
+- Die prüfende KI beurteilt den konkreten Stand selbst anhand von Auftrag, Prüfkriterien und Nachweisen. Wesentliche Mängel beheben und die Korrekturen unter denselben Bedingungen unabhängig nachprüfen lassen. Wer korrigiert, kann diese Änderung nicht abnehmen. Strengere Prüfregeln bleiben gültig.
+- Geprüften Stand, beteiligte Anbieter, Befunde und offene Punkte im Arbeitsstand knapp festhalten. Fehlt eine erforderliche Prüfung oder Nachprüfung, Grund nennen und die Umsetzung als **„Prüfung ausstehend“** kennzeichnen. Die Abnahme bleibt bis dahin offen.
+
 ## Was ist dieses Projekt?
 
 Eine Feedback-App für Trainings und Ausbildungen. Teilnehmer wählen zuerst ihre **Ausbildung** und geben dann Feedback zu Inhalten, Didaktik, Gestaltung und Trainer. Die Ergebnisse sind über einen passwortgeschützten Trainer-Bereich einsehbar.
@@ -151,37 +168,10 @@ Nicht bei jedem Commit – nur wenn Änderungen die sichtbaren Features der App 
 3. Im Katalogeintrag der Feedback App `version`, `updatedAt`, `description`, `inputs`, `outputs` anpassen
 4. Branch pushen, PR gegen `master` öffnen
 
-Reine Bug-Fixes, Styling-Tweaks oder interne Refactors erfordern **kein** OS-Update.
+Der Katalog-Workflow gilt bei beauftragten fachlichen Featureänderungen. Reine Bug-Fixes, Styling-Tweaks, interne Refactors oder Anweisungspflege erfordern **kein** OS-Update.
 
+## Abschluss
 
-Der Katalog-Workflow gilt bei beauftragten fachlichen Featureänderungen; reine Anweisungspflege löst kein externes Update aus. Dieses Repository ist öffentlich: keine personenbezogenen Daten, Kundendaten oder Zugangsdaten in Anweisungen und Diffs aufnehmen.
-
-## Pflege dieses Dateipaars
-
-Direkte aktuelle Nutzeraufträge haben Vorrang. Vor Regeländerungen beide Dateien lesen und Unterschiede inhaltlich zusammenführen; gültige Regeln erhalten. AGENTS.md und CLAUDE.md unmittelbar gemeinsam ändern und danach mit `cmp` auf Bytegleichheit prüfen. Anbieterunterschiede ausdrücklich kennzeichnen und in beiden Dateien führen. Codex lädt AGENTS.md; Claude Code lädt bei diesem Paar CLAUDE.md.
-
-## Abschluss: AI Brain Update
-
-Zum Abschluss, bei Übergabe oder Abbruch eines Arbeitsauftrags ein kompaktes, eigenständig verständliches Update in diesem Format ausgeben; auch bei Recherche, Planung und Dokumentation. Reine Zwischenfragen und Brainstorming normal und knapp beantworten. Projekt eindeutig benennen, Datum des Arbeitsstands in Europe/Berlin verwenden und tatsächliche Ergebnisse von Plänen unterscheiden. Alle vier Abschnitte beibehalten; fehlende Prüfungen und leere Angaben ehrlich kennzeichnen. Keine Zugangsdaten oder privaten absoluten Pfade aufnehmen. Das Update ersetzt keine unabhängige Prüfung und behauptet keine automatische Übertragung ins AI Brain.
-
-Unter „Prüfung“ zusätzlich „Zum Testen“ mit konkreten manuellen Schritten und Erwartung angeben.
-
-```text
-## AI Brain Update – [Projekt] – [YYYY-MM-DD]
-
-**Projektkennung:** [Workspace-Ordner oder Repository]
-**Auftrag:** [Kurze Beschreibung]
-**Stand:** [abgeschlossen / teilweise / blockiert; Version oder Commit, falls vorhanden]
-
-### Ergebnis
-- [Tatsächliche Änderungen oder Erkenntnisse; relevante Dateien/Artefakte]
-
-### Prüfung
-- [Durchgeführte Prüfung und Ergebnis; nicht geprüft bzw. unabhängige Abnahme offen ausdrücklich nennen]
-
-### Offen / Nächster Schritt
-- [Offene Punkte, Blocker und nächster Schritt; sonst keine]
-
-### Hinweise
-- [Bestätigte Entscheidungen von Vorschlägen trennen; fachliche/technische Besonderheiten, neue Pakete, IDs etc.; sonst keine]
-```
+- Ergebnis, ausgeführte Prüfungen und offene Punkte knapp berichten. Im Chat das tatsächliche Team einschließlich Orchestrator als Tabelle mit Rolle, Anbieter, genauer Modellkennung, Denkaufwand und Aufgabe zeigen. Auswahl kurz begründen, angeforderte und durch Laufdaten bestätigte Werte unterscheiden, Abweichungen und Lücken kennzeichnen.
+- Nur für Weiterentwicklung, Fehlersuche, Prüfung oder sicheren Betrieb relevante Ergebnisse, Entscheidungen, Blocker und nächste Schritte in der zuständigen Dokumentation aktualisieren. Je Information eine Quelle, kurze Einstiege und Details bei Bedarf verlinken. Keine parallelen Aufgabenlisten, Sitzungsberichte, Code-Nacherzählungen oder vorsorglichen Dateien.
+- Überholtes und Dopplungen nach Übernahme einzigartiger Inhalte bereinigen. Originale und nötige Nachweise erhalten. Betroffene Links und Imports prüfen. Bei Regeländerungen zusätzlich frische Projekteinstiege in Codex, Claude Code und Antigravity testen. Dateiprüfung, tatsächliches Laden und unabhängige Abnahme getrennt ausweisen.
